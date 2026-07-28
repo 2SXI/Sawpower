@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sawpower Zimbabwe | Authorized STIHL Dealer &amp; Industrial Cutting Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F26F21;            /* Authentic STIHL Orange */
+  --slate-dark: #0F1115;          /* Heavy Charcoal / Matte Black */
+  --slate-card: #181B22;          /* Anodized Steel Card Background */
+  --ink: #0F1115;                 /* Deep High-Contrast Dark */
+  --grey: #828B9C;                /* Muted Industrial Steel Gray */
+  --off-white: #FAFBFD;           /* Clean Operations Base */
+  --line: #222631;                /* Custom Dark Metal Borders */
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-serif: 'Sora', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --shadow: 0 10px 30px rgba(242,111,33,0.03);
+  --shadow-lg: 0 20px 50px rgba(242,111,33,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--off-white);
+  background-color: var(--slate-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-serif); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+::selection { background: var(--orange); color: #fff; }
+
+/* ============ TOPBAR ============ */
+.topbar {
+  background: #000;
+  color: #fff;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.topbar .tb-left { display: flex; gap: 24px; color: rgba(255, 255, 255, 0.85); }
+.topbar .tb-left span { display: flex; align-items: center; gap: 6px; }
+.topbar a { color: var(--orange); font-weight: 700; transition: var(--transition); }
+.topbar a:hover { color: #fff; }
+
+/* ============ HEADER ============ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(15, 17, 21, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  transition: var(--transition);
+}
+header.scrolled {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  padding: 12px 5%;
+  background: rgba(15, 17, 21, 0.96);
+}
+
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-vector {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+.logo-vector svg { width: 100%; height: 100%; }
+.logo-text { display: flex; flex-direction: column; }
+.logo-title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.55rem;
+  color: var(--off-white);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.logo-title span { color: var(--orange); }
+.logo-tagline {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-top: 4px;
+  border-top: 1.5px solid var(--line);
+  padding-top: 2px;
+}
+
+nav ul { display: flex; gap: 28px; align-items: center; list-style: none; }
+nav a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: var(--transition);
+}
+nav a:hover, nav a.active { opacity: 1; color: var(--off-white); }
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width .25s;
+}
+nav a:hover::after, nav a.active::after { width: 100%; }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.btn-header {
+  background: var(--orange);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(242,111,33,0.2);
+}
+.btn-header:hover {
+  transform: translateY(-2px);
+  background: #d65612;
+  box-shadow: 0 6px 20px rgba(242,111,33,0.35);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--off-white);
+  cursor: pointer;
+}
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  top: 74px;
+  background: var(--slate-dark);
+  z-index: 190;
+  display: none;
+  flex-direction: column;
+  padding: 20px 6%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 16px 4px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--grey);
+  transition: var(--transition);
+}
+.mobile-menu a:hover { color: var(--orange); }
+
+/* ============ HERO SECTION WITH STIHL 100 ANNIVERSARY INTEGRATION ============ */
+.hero {
+  background: radial-gradient(circle at 80% 20%, rgba(242, 111, 33, 0.12) 0%, transparent 60%);
+  padding: 110px 5% 90px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--slate-card);
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+.hero-badge .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  position: relative;
+}
+.hero-badge .pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--off-white);
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero h1 .accent { color: var(--orange); }
+.hero-sub {
+  color: var(--grey);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  max-width: 580px;
+  margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-image-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 3.4;
+  border: 4px solid var(--slate-card);
+}
+.hero-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+/* ============ SECTION GLOBAL ============ */
+section { padding: 100px 5%; border-bottom: 1px solid var(--line); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  background: var(--slate-card);
+  color: var(--orange);
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--off-white);
+  letter-spacing: -0.02em;
+}
+.section-title .accent { color: var(--orange); }
+.section-desc { color: var(--grey); margin-top: 14px; font-size: 1.05rem; line-height: 1.65; }
+
+/* ============ SERVICES & SPECIALTIES GRID ============ */
+.services { background: var(--slate-card); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card {
+  background: var(--slate-dark);
+  border-radius: 8px;
+  padding: 34px 28px;
+  border: 1px solid var(--line);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--orange);
+}
+.service-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: var(--slate-card);
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.service-ico svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.service-card:hover .service-ico { background: var(--orange); color: #fff; }
+.service-title { font-weight: 800; font-size: 1.2rem; color: var(--off-white); letter-spacing: -0.01em; }
+.service-body { color: var(--grey); font-size: 0.92rem; line-height: 1.65; }
+.btn-add-item {
+  background: var(--slate-card);
+  border: 1px solid var(--line);
+  color: var(--off-white);
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  margin-top: auto;
+}
+.btn-add-item:hover { border-color: var(--orange); transform: scale(1.02); }
+.service-action {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: left;
+  transition: var(--transition);
+}
+.service-action:hover { color: var(--off-white); }
+.service-action svg { transition: var(--transition); }
+.service-action:hover svg { transform: translateX(4px); }
+
+/* ============ INTERACTIVE ROTATING SAW BLADE CONFIGURATOR ============ */
+.visualizer { background: var(--slate-dark); }
+.visualizer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.visualizer-content h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--off-white);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.visualizer-content p {
+  color: var(--grey);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* Selector buttons for blade types */
+.blade-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.blade-btn {
+  background: var(--slate-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.blade-btn:hover, .blade-btn.active {
+  border-color: var(--orange);
+  background: #1B1D25;
+}
+.blade-color-preview {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.15);
+}
+.blade-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--off-white);
+}
+
+/* Dynamic Blade Render Card using SVG with precise center rotation */
+.render-card {
+  background: var(--slate-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  position: relative;
+  aspect-ratio: 4/3.4;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rotating-blade-holder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.rotating-blade-holder svg {
+  width: 100%;
+  height: auto;
+  max-width: 240px;
+  transition: var(--transition);
+  transform-origin: 100px 100px;  /* precise 50% coordinate for saw cogs center */
+}
+.rotating-blade-holder:hover svg {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.visualizer-label-card {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(10, 11, 14, 0.85);
+  border: 1px solid var(--line);
+  padding: 14px 20px;
+  border-radius: 6px;
+  color: var(--off-white);
+}
+.visualizer-label-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; margin-bottom: 2px; }
+.visualizer-label-desc { font-size: 0.82rem; color: var(--grey); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============ INTERACTIVE SPECIFICATION ESTIMATOR & CART BUILDER ============ */
+.estimator { background: var(--slate-dark); }
+.estimator-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; align-items: start; }
+.estimator-form {
+  background: var(--slate-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+.estimator-form h3 { font-size: 1.4rem; font-weight: 800; color: var(--off-white); margin-bottom: 6px; }
+.estimator-sub { color: var(--grey); font-size: 0.88rem; margin-bottom: 24px; }
+
+.estimator-field { margin-bottom: 20px; }
+.estimator-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.est-select, .est-input {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: 13px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--slate-dark);
+  color: var(--off-white);
+  outline: none;
+  transition: var(--transition);
+}
+.est-select:focus, .est-input:focus { border-color: var(--orange); }
+
+.est-row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 14px; }
+
+.estimator-output {
+  background: var(--slate-card);
+  border: 1px solid var(--line);
+  color: var(--off-white);
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: 120px;
+}
+.estimator-output h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.estimator-stat { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 0.95rem; }
+.estimator-label { color: var(--grey); }
+.estimator-val { font-weight: 700; }
+
+.cart-items-wrapper {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 14px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.cart-title-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--orange); margin-bottom: 8px; }
+.cart-item-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+.cart-item-tag button { background: none; border: none; color: var(--orange); font-weight: 800; cursor: pointer; }
+
+.spec-brief-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.9);
+}
+.estimator-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ============ WORKSHOP & COMPLIANCE STATS SECTION ============ */
+.compliance { background: var(--slate-card); }
+.comp-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; align-items: center; }
+.comp-badge-card {
+  background: var(--slate-dark);
+  color: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+.comp-header { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 800; color: var(--orange); margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.comp-list { list-style: none; }
+.comp-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.comp-item:last-child { margin-bottom: 0; }
+.comp-icon-dot { width: 10px; height: 10px; background: var(--orange); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.comp-text h5 { font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.comp-text p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.7); }
+
+/* ============ TESTIMONIALS ============ */
+.testimonials { background: var(--slate-dark); }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.test-card {
+  background: var(--slate-card);
+  border-radius: 8px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.test-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--orange); }
+.test-stars { color: var(--orange); font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 18px; }
+.test-text { font-size: 0.98rem; line-height: 1.75; color: var(--off-white); margin-bottom: 20px; font-style: italic; font-weight: 500; }
+.test-name { font-weight: 800; font-size: 0.88rem; color: var(--orange); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============ FAQ SECTION ============ */
+.faq { background: var(--slate-dark); }
+.faq-list { max-width: 820px; margin: 0 auto; }
+.faq-item { background: var(--slate-card); border-radius: 6px; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); transition: var(--transition); }
+.faq-item:hover { border-color: var(--orange); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; cursor: pointer; font-weight: 700; font-size: 1.05rem; color: var(--off-white); letter-spacing: -0.01em; }
+.faq-plus { color: var(--orange); font-size: 1.4rem; transition: transform .3s ease; flex-shrink: 0; margin-left: 16px; }
+.faq-item.open .faq-plus { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.faq-item.open .faq-a { max-height: 220px; }
+.faq-a p { padding: 0 28px 24px; color: var(--grey); font-size: 0.92rem; line-height: 1.7; }
+
+/* ============ QUOTATION REQUEST SECTION ============ */
+.quote { background: var(--slate-card); }
+.quote-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.quote-grid h2 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.15; color: var(--off-white); letter-spacing: -0.02em; }
+.quote-grid h2 .accent { color: var(--orange); }
+.quote-grid p { color: var(--grey); margin-top: 16px; max-width: 460px; line-height: 1.65; font-size: 1.05rem; }
+.quote-perks { list-style: none; margin-top: 24px; }
+.quote-perks li { display: flex; align-items: center; gap: 12px; color: var(--off-white); font-size: 0.95rem; font-weight: 700; padding: 10px 0; }
+.quote-perks svg { color: var(--orange); flex-shrink: 0; }
+
+.quote-form { background: var(--slate-dark); border-radius: 12px; padding: 40px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.quote-form h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: var(--off-white); letter-spacing: -0.01em; }
+.qf-sub { color: var(--grey); font-size: 0.88rem; margin-bottom: 24px; }
+.qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.qf-field { margin-bottom: 14px; }
+.qf-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--grey); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.qf-field input, .qf-field select, .qf-field textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 4px; padding: 13px 14px; font-family: var(--font-sans); font-size: 0.92rem; background: var(--slate-card); transition: var(--transition); color: var(--off-white); }
+.qf-field input:focus, .qf-field select:focus, .qf-field textarea:focus { outline: none; border-color: var(--orange); background: var(--slate-dark); }
+.qf-field .err-msg { color: var(--orange); font-size: 0.75rem; margin-top: 6px; display: none; font-weight: 600; }
+.qf-field.invalid input, .qf-field.invalid select, .qf-field.invalid textarea { border-color: var(--orange); background: #2E1B1B; }
+.qf-field.invalid .err-msg { display: block; }
+.qf-submit { width: 100%; background: var(--orange); color: #fff; border: none; padding: 16px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 12px; transition: var(--transition); box-shadow: 0 4px 15px rgba(242,111,33,0.25); }
+.qf-submit:hover { background: #d65612; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(242,111,33,0.4); }
+.qf-note { text-align: center; font-size: 0.78rem; color: var(--grey); margin-top: 16px; font-weight: 500; }
+
+.qf-success { text-align: center; padding: 30px 0; display: none; }
+.qf-success.show { display: block; }
+.qf-success .qs-ico { font-size: 3rem; margin-bottom: 14px; }
+.qf-success h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; color: var(--off-white); }
+.qf-success p { color: var(--grey); font-size: 0.95rem; line-height: 1.6; }
+
+/* ============ FOOTER ============ */
+footer { background: #070709; color: rgba(255,255,255,0.5); padding: 80px 5% 30px; border-top: 1px solid var(--line); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; border-bottom: 1px solid var(--line); }
+.footer-grid h4 { color: #fff; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; }
+.footer-grid li { margin-bottom: 12px; font-size: 0.9rem; }
+.footer-grid a { transition: var(--transition); color: var(--grey); }
+.footer-grid a:hover { color: var(--orange); padding-left: 2px; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+
+/* ============ WHATSAPP FLOAT + STICKY CALL ============ */
+.wa-float { position: fixed; bottom: 26px; right: 26px; z-index: 300; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(37,211,102,0.35); transition: var(--transition); }
+.wa-float:hover { transform: scale(1.08) translateY(-3px); background: #20BA5A; }
+.wa-float svg { width: 30px; height: 30px; color: #fff; }
+.sticky-call { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 290; background: var(--slate-card); padding: 14px 20px; box-shadow: 0 -8px 24px rgba(0,0,0,0.4); border-top: 1px solid var(--line); }
+.sticky-call a { background: var(--orange); color: #fff; padding: 15px 0; width: 100%; text-align: center; border-radius: 4px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 15px rgba(242,111,33,0.25); font-size: 0.92rem; }
+
+/* ============ RESPONSIVE MEDIA QUERIES ============ */
+@media (max-width: 960px) {
+  .topbar { display: none; }
+  nav { display: none; }
+  .nav-toggle { display: block; }
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .hero h1 { margin: 0 auto 20px; }
+  .hero-sub { margin: 0 auto 36px; }
+  .hero-actions { justify-content: center; }
+  .hero-image-box { order: -1; aspect-ratio: 16/10; }
+  .visualizer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .render-card { order: -1; aspect-ratio: 16/14; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .estimator-grid { grid-template-columns: 1fr; gap: 36px; }
+  .estimator-output { position: static; }
+  .test-grid { grid-template-columns: 1fr; }
+  .quote-grid { grid-template-columns: 1fr; gap: 36px; }
+  .btn-header { display: none; }
+  .sticky-call { display: flex; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  body { padding-bottom: 70px; }
+}
+
+@media (max-width: 600px) {
+  section { padding: 70px 6%; }
+  .qf-row { grid-template-columns: 1fr; }
+  .blade-selector { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .estimator-actions { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <span>📍 18424 Mukuvisi Industrial Park, Msasa, Harare, Zimbabwe</span>
+    <span>⏰ Mon - Fri: 8:00am - 5:00pm, Sat: 8:00am - 1:00pm</span>
+  </div>
+  <a href="tel:+263779099733">📞 +263 77 909 9733</a>
+</div>
+
+<!-- STICKY HEADER -->
+<header id="siteHeader">
+  <a href="#" class="logo">
+    <div class="logo-vector">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sleek Industrial Gear outer track -->
+        <circle cx="60" cy="60" r="50" stroke="#F26F21" stroke-width="6" stroke-dasharray="14, 8"/>
+        <!-- Steel Rotating saw blade teeth -->
+        <path d="M60 25 L65 35 L58 37 L68 47 L61 49 L71 59 L64 61 L74 71 L67 73 L77 83 L70 85 L75 95 H45 L50 85 L43 83 L53 73 L46 71 L56 59 L49 49 L59 37 L52 35 Z" fill="#9E9E9E"/>
+        <circle cx="60" cy="60" r="16" fill="#0F1115" stroke="#F26F21" stroke-width="4"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-title">SAWPOWER <span>ZIMBABWE</span></div>
+      <div class="logo-tagline">Total Cutting Solutions</div>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#services">Specialties</a></li>
+      <li><a href="#visualizer">Blade Config</a></li>
+      <li><a href="#estimator">Sizing Tool</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <a href="#quote" class="btn-header">Request Quote</a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</header>
+
+<!-- MOBILE NAVIGATION DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Specialties</a>
+  <a href="#visualizer">Blade Config</a>
+  <a href="#estimator">Sizing Tool</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#faq">FAQ Support</a>
+  <a href="#quote" class="btn-header" style="text-align:center;margin-top:14px; display: block;">Request Quote</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="pulse-dot"></span>Authorized STIHL Dealer</div>
+      <h1>Legacies built on <span class="accent">unyielding power.</span></h1>
+      <p class="hero-sub">Welcome to Sawpower Zimbabwe! We celebrate over 20 years of delivering total cutting solutions. From commercial bandsaw woodmills and precision sharpening to forestry chainsaw systems and lawn machinery—we supply Msasa workshops and farms with direct, original, tax-compliant equipment.</p>
+      <div class="hero-actions">
+        <a href="#estimator" class="btn-primary">Configure Your Sizing Spec →</a>
+        <a href="https://wa.me/263779099733?text=Hi%20Sawpower%20Zimbabwe,%20I%20would%20like%20to%20request%20pricing%20for%20industrial%20chainsaws%20and%20sharpening%20services." class="btn-outline" target="_blank" rel="noopener">💬 WhatsApp Sales</a>
+      </div>
+    </div>
+    <div class="hero-image-box">
+      <!-- Fallback blueprint graphic loaded seamlessly on image connection issues -->
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" data-type="hero" onerror="fallbackSawpowerBlueprint(this)" alt="Operator using heavy mechanical chainsaws in pine logging yards">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & SPECIALTIES GRID WITH "ADD TO CART" TRIGGERS -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Equipment Range</span>
+      <h2 class="section-title">Total Cutting &amp; <span class="accent">Forestry Solutions.</span></h2>
+      <p class="section-sub">Authorized distribution, professional spare parts supply, and diagnostic sharpening operations in Msasa.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Forestry chainsaws -->
+      <div class="service-card reveal">
+        <div class="service-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="10" width="16" height="4" rx="2" ry="2"/>
+            <path d="M18 8l4 4l-4 4"/>
+            <path d="M6 10v4M10 10v4M14 10v4"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Forestry Chainsaws</h3>
+        <p class="service-body">Direct STIHL professional petrol chainsaws, guide bars, timber harvesting chains, and oil lubricants designed for extreme logging duty.</p>
+        <button onclick="addItemToCart('STIHL MS 382 Chainsaw')" class="btn-add-item">Add to Spec Request +</button>
+      </div>
+
+      <!-- Woodworking Bandsaw mills -->
+      <div class="service-card reveal">
+        <div class="service-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 2l2 2l-4 2l4 2l-4 2l4 2l-4 2l2 2"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Woodworking Blades</h3>
+        <p class="service-body">Premium bandmill blades, high-speed circular steel saw blades, solid carbide cutters, and gangsaw setups for commercial lumber production.</p>
+        <button onclick="addItemToCart('Woodworking Bandsaw Blades')" class="btn-add-item">Add to Spec Request +</button>
+      </div>
+
+      <!-- Agricultural equipment -->
+      <div class="service-card reveal">
+        <div class="service-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="12" y1="2" x2="12" y2="6"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="6" y2="12"/>
+            <line x1="18" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Agricultural Machinery</h3>
+        <p class="service-body">STIHL high-capacity petrol brushcutters, agricultural mistblowers, shredder vacuums, and heavy industrial earth augers.</p>
+        <button onclick="addItemToCart('STIHL Agricultural Mistblower')" class="btn-add-item">Add to Spec Request +</button>
+      </div>
+
+      <!-- Lawn & Garden -->
+      <div class="service-card reveal">
+        <div class="service-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="14" rx="2" ry="2"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+            <circle cx="7" cy="19" r="2"/>
+            <circle cx="17" cy="19" r="2"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Lawn &amp; Garden Care</h3>
+        <p class="service-body">Premium petrol lawnmowers, structural line trimmers, hedge cutters, and high-velocity leaf blowers for commercial landscaping.</p>
+        <button onclick="addItemToCart('Lawnmowers &amp; Trimmers')" class="btn-add-item">Add to Spec Request +</button>
+      </div>
+
+      <!-- Blade Sharpening & Repair -->
+      <div class="service-card reveal">
+        <div class="service-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2v20M2 12h20M12 12l5 5"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Sharpening &amp; Spares</h3>
+        <p class="service-body">State-of-the-art CNC blade sharpening, tensioning, structural welding, and diagnostic workshop servicing backed by original spares.</p>
+        <button onclick="addItemToCart('Sharpening Services')" class="btn-add-item">Add to Spec Request +</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE INTERACTIVE SAW BLADE TOOTH VISUALIZER SECTION -->
+<section class="visualizer" id="visualizer">
+  <div class="section-inner visualizer-grid">
+    <div class="reveal">
+      <span class="section-tag">Woodworking Geometry</span>
+      <h2 class="section-title">Configure your bespoke <span class="accent">blade tooth.</span></h2>
+      <p class="section-desc">Toggle through professional bandsaw or circular saw blade profiles below. Our interactive steel graphic dynamically morphs to display the geometric advantages of each cutting specification.</p>
+      
+      <div class="visualizer-content">
+        <h3>1. Select Tooth Profile</h3>
+      </div>
+
+      <div class="blade-selector">
+        <button class="blade-btn active" onclick="switchBladeTooth('rip', '14', 'Rip Cut Profile', 'Coarse, hook-style teeth styled for rapid, parallel-to-grain heavy log breakdown.')">
+          <span class="blade-name">Rip Cut Hook</span>
+        </button>
+        <button class="blade-btn" onclick="switchBladeTooth('cross', '24', 'Crosscut Profile', 'Alternating, closely spaced fine teeth designed for clean, grain-perpendicular cuts.')">
+          <span class="blade-name">Crosscut Alternating</span>
+        </button>
+        <button class="blade-btn" onclick="switchBladeTooth('fine', '36', 'Fine Finish Profile', 'Micro-fine density teeth shaped to deliver cabinet-grade smooth output surfaces.')">
+          <span class="blade-name">Fine Finish Cabinet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Symmetrical Steel Blade SVG with seamless center spin -->
+    <div class="render-card reveal">
+      <div class="rotating-blade-holder">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer steel body ring -->
+          <circle cx="100" cy="100" r="70" fill="#2C3539" stroke="#E2E8F0" stroke-width="2"/>
+          <circle cx="100" cy="100" r="24" fill="#0F1115" stroke="#F26F21" stroke-width="4"/>
+          <!-- Symmetrical tooth path segments modified dynamically via JS -->
+          <path id="bladeToothPath" d="M100 24 L106 34 L98 34 L114 44 L106 44 L124 58 L116 58 L134 74 L126 74 L144 94 L136 94 L146 104 L138 104 H96 L101 94 L93 94 L101 74 L93 74 L101 58 L93 58 L101 44 L93 44 Z" fill="#9E9E9E"/>
+        </svg>
+      </div>
+      <div class="visualizer-label-card">
+        <div class="visualizer-label-title" id="lblBladeTitle">Rip Cut Profile</div>
+        <div class="visualizer-label-desc" id="lblBladeDesc">Coarse, hook-style teeth styled for rapid, parallel-to-grain heavy log breakdown.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SIZING & MACHINERY CONFIGURATOR & CART -->
+<section class="estimator" id="estimator">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Engineering Configurator</span>
+      <h2 class="section-title">Configure Your Cutting <span class="accent">System Specs.</span></h2>
+      <p class="section-sub">Select your target application and material profile to calculate an automated equipment recommendation brief for our workshop team.</p>
+    </div>
+
+    <div class="estimator-grid reveal">
+      <div class="estimator-form">
+        <h3>Cutting Sizing Helper</h3>
+        <div class="estimator-sub">Define operational parameters, material loads, and power requirements.</div>
+
+        <div class="estimator-field">
+          <label for="estProduct">1. Sourced Equipment Pathway</label>
+          <select id="estProduct" class="est-select" onchange="runSpecifications()">
+            <option value="Forestry Chainsaws">Timber &amp; Forestry Chainsaws (Commercial Logging)</option>
+            <option value="Woodworking Blades">Bandsaw Mills &amp; Industrial Woodworking Blades</option>
+            <option value="Agricultural mistblowers">Agricultural Equipment (Brushcutters / Mistblowers)</option>
+            <option value="Lawnmowers &amp; Trimmers">Landscaping Maintenance (Lawnmowers / Trimmers)</option>
+            <option value="Sharpening Services">Bespoke CNC Blade Sharpening &amp; Tuning</option>
+          </select>
+        </div>
+
+        <div class="estimator-field">
+          <label for="estMaterial">2. Target Material Profile</label>
+          <select id="estMaterial" class="est-select" onchange="runSpecifications()">
+            <option value="hardwood">Hardwood / Dense Logs (Msasa, Teak, Ironwood)</option>
+            <option value="softwood">Softwood / General Lumber (Pine, Eucalyptus)</option>
+            <option value="grass">Agricultural Crops &amp; Landscape Grass</option>
+          </select>
+        </div>
+
+        <div class="est-row">
+          <div class="estimator-field">
+            <label for="estPower">3. Power Source Mode</label>
+            <select id="estPower" class="est-select" onchange="runSpecifications()">
+              <option value="petrol">Heavy Duty Petrol Combustion (Mobile Sites)</option>
+              <option value="electric">High-Output Electric Motor (Stationary Workshop)</option>
+            </select>
+          </div>
+          <div class="estimator-field">
+            <label for="estQuantity">4. Required Units</label>
+            <input type="number" id="estQuantity" class="est-input" value="1" min="1" oninput="runSpecifications()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Spec Brief Output with Live Sourcing Cart -->
+      <div class="estimator-output">
+        <h3>Estimated Sizing Summary</h3>
+        
+        <div class="cart-title-label">Selected Sourced Tools:</div>
+        <div class="cart-items-wrapper" id="cartContainer">
+          <span style="font-size:0.85rem; color:rgba(255,255,255,0.6);">No items added. Click "Add to Spec Request" on any specialty card above.</span>
+        </div>
+
+        <div class="estimator-stat">
+          <span class="estimator-label">Target System:</span>
+          <span class="estimator-val" id="resProduct">Forestry Chainsaws</span>
+        </div>
+        <div class="estimator-stat">
+          <span class="estimator-label">Material Density:</span>
+          <span class="estimator-val" id="resMaterial">Hardwood</span>
+        </div>
+        <div class="estimator-stat">
+          <span class="estimator-label">Recommended Model Range:</span>
+          <span class="estimator-val" id="resScale">STIHL MS 382 Professional</span>
+        </div>
+        <div class="estimator-stat">
+          <span class="estimator-label">Required Maintenance:</span>
+          <span class="estimator-val" id="resSLA" style="color: var(--industrial-orange);">50-Hour Operational Tune</span>
+        </div>
+        
+        <div class="spec-brief-box" id="specBriefText">
+          Loading calculated system requirements based on Msasa workshop parameters...
+        </div>
+
+        <div class="estimator-actions">
+          <button onclick="applySpecToForm()" class="btn-primary" style="background: var(--industrial-orange); color: #fff; font-size: 0.88rem;">Add to Form</button>
+          <button onclick="sendSpecWhatsApp()" class="btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); font-size: 0.88rem;">WhatsApp Spec</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOP & COMPLIANCE STATS SECTION -->
+<section class="compliance" id="compliance">
+  <div class="section-inner comp-layout">
+    <div class="reveal">
+      <span class="section-tag">ZIMRA Registered &amp; Compliant</span>
+      <h2 class="section-title">Industrial quality, <span class="accent">trusted locally.</span></h2>
+      <p class="section-desc">We keep your project timelines moving seamlessly. Sawpower Zimbabwe supplies professional tooling and heavy machinery directly to your workshop coordinates. No logistical delays, fully equipped, and completely compliant with municipal tax regulations.</p>
+    </div>
+
+    <!-- Symmetrical Compliance specifications card -->
+    <div class="comp-badge-card reveal">
+      <div class="comp-header">Corporate Profile Verifications</div>
+      <ul class="comp-list">
+        <li class="comp-item">
+          <div class="comp-icon-dot"></div>
+          <div class="comp-text">
+            <h5>ZIMRA Tax Invoicing</h5>
+            <p>Formally registered private limited company supporting corporate and estate procurement with ZIMRA clearance.</p>
+          </div>
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon-dot"></div>
+          <div class="comp-text">
+            <h5>Authorized STIHL Distributor</h5>
+            <p>Guaranteed authentic German engineering chainsaws, brushcutters, mistblowers, and original parts supply.</p>
+          </div>
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon-dot"></div>
+          <div class="comp-text">
+            <h5>CNC Sharpening Workshop</h5>
+            <p>In-house CNC profile grinders and steel bandsaw tensioning rollers operated by veteran machinists in Msasa.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Harare Projects</span>
+      <h2 class="section-title">What our developers say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Sourced our commercial bandsaw milling blades from Sawpower's Msasa warehouse. Excellent structural welds, zero blade flutter, and reliable high-speed output."</p>
+        <div class="test-name">— T. Mukarati, Sawmill Operations</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"As a professional landscaper in Harare, I rely exclusively on Sawpower for STIHL petrol trimmers and lawnmowers. Outstanding spare parts catalog and fast servicing."</p>
+        <div class="test-name">— G. Marondera, Custom Lawns</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Their CNC blade sharpening is state-of-the-art. They restored our industrial multi-rip circular blades back to standard balance within a single day."</p>
+        <div class="test-name">— Timber Refinishing Workshop, Mutare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">FAQ Center</span>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>Do you supply original STIHL spare parts?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Yes. As an authorized STIHL dealer, we stock exclusively genuine air filters, spark plugs, carburetors, sprocket covers, and piston kits straight from the manufacturer to secure high-performance lifetime value.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>Can I bring my bandmill blades for professional sharpening?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Yes, we operate high-capacity, automatic CNC profile grinders and tensioning rollers at our Msasa workshop. We tension, weld, and sharpen all carbon and bi-metal bandsaw blades.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>Do you offer tax-compliant corporate invoicing?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Yes. Sawpower Zimbabwe is a fully registered, tax-compliant enterprise. We supply official ZIMRA fiscal tax invoices to all government departments, agricultural estates, and commercial contractors.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTATION REQUEST SECTION -->
+<section class="quote" id="quote">
+  <div class="section-inner quote-grid">
+    <div class="reveal">
+      <span class="section-tag">Request Sourcing Quote</span>
+      <h2>Ready to upgrade with <span class="accent">Sawpower?</span></h2>
+      <p>Submit your specifications below. Our engineering dispatch unit in Msasa will review the hardware category and contact you with estimated pricing and parts availability.</p>
+      <ul class="quote-perks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Authorized STIHL Sales &amp; Warranty</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Precise Sizing &amp; CNC Sharpening</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Msasa Sourcing Line: +263 77 909 9733</li>
+      </ul>
+    </div>
+    
+    <form class="quote-form reveal" id="quoteForm" novalidate>
+      <h3>Request Sizing Estimate</h3>
+      <div class="qf-sub">Provide your dimensions or product categories below.</div>
+      <div class="qf-row">
+        <div class="qf-field" id="field-name">
+          <label>Full Name / Company *</label>
+          <input type="text" id="inpName" placeholder="Your name">
+          <div class="err-msg">Please enter your name</div>
+        </div>
+        <div class="qf-field" id="field-phone">
+          <label>WhatsApp Number *</label>
+          <input type="tel" id="inpPhone" placeholder="E.g., +263 77...">
+          <div class="err-msg">Please enter a valid phone number</div>
+        </div>
+      </div>
+      <div class="qf-field" id="field-product">
+        <label>Selected Cutting Profile *</label>
+        <select id="inpProduct">
+          <option value="">Select option</option>
+          <option>Forestry Chainsaws</option>
+          <option>Woodworking Blades</option>
+          <option>Agricultural mistblowers</option>
+          <option>Lawnmowers &amp; Trimmers</option>
+          <option>Sharpening Services</option>
+        </select>
+        <div class="err-msg">Please select a product category</div>
+      </div>
+      <div class="qf-field">
+        <label>Specifications &amp; Dimensions</label>
+        <textarea rows="3" id="inpMsg" placeholder="E.g., 2 Bandsaw blades 4000mm x 32mm, or STIHL MS 382 Petrol Chainsaw with 20 inch bar. Or paste estimator specs here..."></textarea>
+      </div>
+      <button type="submit" class="qf-submit">Submit Quotation Request →</button>
+      
+      <div class="qf-success" id="qfSuccess">
+        <div class="qs-ico">✅</div>
+        <h4>Request Safely Logged</h4>
+        <p>Your specifications have been recorded. Our Msasa workshop sales desk will review the parameters and call/WhatsApp you with estimated pricing shortly.</p>
+      </div>
+      <div class="qf-note">Want to chat with our workshop? Call +263 77 909 9733.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="color:#fff;font-family:var(--font-serif);font-weight:900;font-size:1.3rem;margin-bottom:14px;letter-spacing:-0.01em;">SAWPOWER <span style="color:var(--industrial-orange);">ZIMBABWE</span></div>
+      <p style="font-size:0.86rem;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.45);">Sawpower Zimbabwe. Premium woodworking bandsaw mills, authorized STIHL forestry chainsaws, landscaping mowers, and professional CNC blade sharpening services.</p>
+    </div>
+    <div>
+      <h4>Our Specialties</h4>
+      <ul style="list-style: none;">
+        <li><a href="#services" class="footer-link">Forestry Chainsaws</a></li>
+        <li><a href="#services" class="footer-link">Woodworking Blades</a></li>
+        <li><a href="#services" class="footer-link">Agricultural Mistblowers</a></li>
+        <li><a href="#services" class="footer-link">Lawnmowers &amp; Trimmers</a></li>
+        <li><a href="#services" class="footer-link">Sharpening Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Pages</h4>
+      <ul style="list-style: none;">
+        <li><a href="#home" class="footer-link">Home Portal</a></li>
+        <li><a href="#visualizer" class="footer-link">Blade Tooth Config</a></li>
+        <li><a href="#estimator" class="footer-link">Planned PM Contracts</a></li>
+        <li><a href="#testimonials" class="footer-link">Reviews</a></li>
+        <li><a href="#faq" class="footer-link">FAQ Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Workshop Location</h4>
+      <ul style="list-style: none;">
+        <li style="color:#fff; font-weight:700;">Msasa Workshop Office</li>
+        <li>18424 Mukuvisi Industrial Park, Msasa, Harare</li>
+        <li>+263 77 909 9733</li>
+        <li>sales@sawpower.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Sawpower Zimbabwe. All Rights Reserved. Total cutting solutions.</span>
+    <span>Msasa, Harare, Zimbabwe</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BADGE -->
+<a href="https://wa.me/263779099733" class="wa-float" aria-label="WhatsApp us" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2ZM12.04 20.15C10.56 20.15 9.12 19.76 7.85 19.03L7.55 18.85L4.43 19.68L5.27 16.65L5.07 16.33C4.26 15 3.8 13.48 3.8 11.91C3.8 7.37 7.5 3.67 12.04 3.67C16.58 3.67 20.28 7.37 20.28 11.91C20.28 16.45 16.58 20.15 12.04 20.15Z"/></svg>
+</a>
+
+<!-- STICKY ACTION BUTTON FOR MOBILE -->
+<div class="sticky-call">
+  <a href="tel:+263779099733">📞 Call Sawpower Technical Desk: +263 77 909 9733</a>
+</div>
+
+<!-- JAVASCRIPT WIDGET LOGIC -->
+<script>
+// Sticky Header Scroll Event Listener
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+// Mobile Navigation Toggle Controller
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// Scrollspy for active navigation state
+const navLinks = document.querySelectorAll('nav ul li a, .mobile-menu a');
+const sections = document.querySelectorAll('section');
+function scrollSpy() {
+  let currentScroll = window.scrollY + 120;
+  sections.forEach(sec => {
+    let offset = sec.offsetTop;
+    let height = sec.offsetHeight;
+    let id = sec.getAttribute('id');
+    if (currentScroll >= offset && currentScroll < offset + height) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}
+window.addEventListener('scroll', scrollSpy);
+
+// Reveal elements on scrolling viewport
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Accordion Panel Toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Interactive Sizing Estimator helper
+function autofillEstimator(serviceName) {
+  const selectElement = document.getElementById('estProduct');
+  if (serviceName.includes('Chainsaws')) selectElement.value = 'Forestry Chainsaws';
+  if (serviceName.includes('Blades')) selectElement.value = 'Woodworking Blades';
+  if (serviceName.includes('mistblowers')) selectElement.value = 'Agricultural mistblowers';
+  if (serviceName.includes('Lawnmowers')) selectElement.value = 'Lawnmowers &amp; Trimmers';
+  if (serviceName.includes('Sharpening')) selectElement.value = 'Sharpening Services';
+  runSpecifications();
+  document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Fallback high-end vector CAD blueprints on image loading errors
+function fallbackSawpowerBlueprint(img) {
+  img.onerror = null; // Prevent infinite loop
+  img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none"><rect width="800" height="600" fill="%230F1115"/><circle cx="400" cy="300" r="220" fill="%23F26F21" opacity="0.08"/><path d="M150 450 H450 L580 300 H650 V200 L400 80 L150 240 Z" stroke="%23FFFFFF" stroke-width="4" stroke-dasharray="10, 8"/><line x1="150" y1="320" x2="650" y2="320" stroke="%23FFFFFF" stroke-width="2"/><circle cx="400" cy="100" r="10" fill="%23F26F21"/><text x="240" y="520" fill="%23FFFFFF" font-family="monospace" font-size="20" font-weight="bold">SAWPOWER WOODWORKING SPECS</text></svg>`;
+}
+
+// Built-in tooth visualizer state database
+const visualizerSpecs = {
+  rip: {
+    teeth: "14",
+    title: "Rip Cut Profile",
+    desc: "Coarse, hook-style teeth styled for rapid, parallel-to-grain heavy log breakdown.",
+    path: "M100 24 L106 34 L98 34 L114 44 L106 44 L124 58 L116 58 L134 74 L126 74 L144 94 L136 94 L146 104 L138 104 H96 L101 94 L93 94 L101 74 L93 74 L101 58 L93 58 L101 44 L93 44 Z"
+  },
+  cross: {
+    teeth: "24",
+    title: "Crosscut Profile",
+    desc: "Alternating, closely spaced fine teeth designed for clean, grain-perpendicular cuts.",
+    path: "M100 24 L103 30 L98 32 L110 40 L105 42 L118 52 L113 54 L126 66 L121 68 L134 82 L129 84 L140 98 L135 100 H98 L100 92 L95 90 L98 78 L93 76 L96 64 L91 62 L94 50 L89 48 Z"
+  },
+  fine: {
+    teeth: "36",
+    title: "Fine Finish Profile",
+    desc: "Micro-fine density teeth shaped to deliver cabinet-grade smooth output surfaces.",
+    path: "M100 24 L102 28 L98 29 L106 36 L102 37 L112 45 L108 46 L118 55 L114 56 L124 66 L120 67 L130 78 L126 79 H98 L99 73 L95 72 L97 63 L93 62 L95 53 L91 52 L93 43 L89 42 Z"
+  }
+};
+
+// Interactive Saw Blade Tooth Toggler
+function switchBladeTooth(key, teeth, title, description) {
+  // Update Buttons active statuses
+  document.querySelectorAll('.blade-btn').forEach(btn => btn.classList.remove('active'));
+  // Find current button and make active
+  const targetBtn = Array.from(document.querySelectorAll('.blade-btn')).find(b => b.textContent.includes(title.substring(0, 10)) || b.textContent.includes(key.charAt(0).toUpperCase() + key.slice(1)));
+  if (targetBtn) targetBtn.classList.add('active');
+
+  // Change SVG tooth path dynamically
+  const toothPath = document.getElementById('bladeToothPath');
+  toothPath.setAttribute('d', visualizerSpecs[key].path);
+
+  // Update visualizer status boxes
+  document.getElementById('lblBladeTitle').textContent = title;
+  document.getElementById('lblBladeDesc').textContent = description;
+}
+
+// Sourcing Cart State Storage
+let cartItems = [];
+
+function addItemToCart(itemName) {
+  if (!cartItems.includes(itemName)) {
+    cartItems.push(itemName);
+    updateCartDisplay();
+  }
+}
+
+function removeItemFromCart(itemName) {
+  cartItems = cartItems.filter(item => item !== itemName);
+  updateCartDisplay();
+}
+
+function updateCartDisplay() {
+  const container = document.getElementById('cartContainer');
+  container.innerHTML = ''; // Reset
+
+  if (cartItems.length === 0) {
+    container.innerHTML = `<span style="font-size:0.85rem; color:rgba(255,255,255,0.6);">No items added. Click "Add to Spec Request" on any specialty card above.</span>`;
+  } else {
+    cartItems.forEach(item => {
+      const tag = document.createElement('span');
+      tag.className = 'cart-item-tag';
+      tag.innerHTML = `${item} <button onclick="removeItemFromCart('${item}')">×</button>`;
+      container.appendChild(tag);
+    });
+  }
+  runSpecifications();
+}
+
+// Interactive Estimator Logic
+const estProduct = document.getElementById('estProduct');
+const estMaterial = document.getElementById('estMaterial');
+const estPower = document.getElementById('estPower');
+const estQuantity = document.getElementById('estQuantity');
+
+const resProduct = document.getElementById('resProduct');
+const resMaterial = document.getElementById('resMaterial');
+const resScale = document.getElementById('resScale');
+const resSLA = document.getElementById('resSLA');
+const specBriefBox = document.getElementById('specBriefText');
+
+// Calculated machinery requirements based on usage parameters
+function runSpecifications() {
+  const prod = estProduct.value;
+  const material = estMaterial.value;
+  const power = estPower.value;
+  const qty = parseFloat(estQuantity.value) || 1;
+
+  let modelText = 'STIHL MS 382 Professional';
+  let maintenanceText = '50-Hour Operational Tune';
+
+  if (prod.includes('Chainsaws')) {
+    if (material === 'hardwood') {
+      modelText = 'STIHL MS 382 Professional (Hardwood Master)';
+      maintenanceText = '50-Hour Operational Tune';
+    } else {
+      modelText = 'STIHL MS 250 Compact (Lighter Pine logging)';
+      maintenanceText = '100-Hour Operational Tune';
+    }
+  } else if (prod.includes('Blades')) {
+    modelText = power === 'electric' ? 'Industrial 32mm Bi-Metal Bandmill' : 'Wood-Mizer Custom Bandsaw Blade';
+    maintenanceText = '8-Hour Precision Resharpening';
+  } else if (prod.includes('mistblowers')) {
+    modelText = 'STIHL FS 250 Heavy Duty Trimmer';
+    maintenanceText = 'Planned 6-Month Servicing';
+  } else {
+    modelText = 'STIHL RM 248 Petrol Mower';
+    maintenanceText = 'Planned Annual Tune-Up';
+  }
+
+  resProduct.textContent = prod;
+  resMaterial.textContent = material.charAt(0).toUpperCase() + material.slice(1);
+  resScale.textContent = `${qty}x ${modelText}`;
+  resSLA.textContent = maintenanceText;
+
+  // Compile cart list
+  const cartList = cartItems.length > 0 ? cartItems.join(', ') : 'No items manually selected';
+
+  // Formulate textual spec brief
+  specBriefBox.textContent = `Logistics Brief: Sourcing ${qty} unit(s) of [${modelText}] under [${prod}] path. Operational Focus: ${material.toUpperCase()} processing | Power Selection: ${power.toUpperCase()} | Manual Sourced Items: [${cartList}] | Suggested SLA: ${maintenanceText}. Ready for Msasa dispatch.`;
+}
+
+// Map interactive spec variables directly to the quotation booking notes
+function applySpecToForm() {
+  const specText = specBriefBox.textContent;
+  const selectElement = document.getElementById('inpProduct');
+  
+  if (estProduct.value.includes('Chainsaws')) selectElement.value = 'Forestry Chainsaws';
+  if (estProduct.value.includes('Blades')) selectElement.value = 'Woodworking Blades';
+  if (estProduct.value.includes('mistblowers')) selectElement.value = 'Agricultural mistblowers';
+  if (estProduct.value.includes('Lawnmowers')) selectElement.value = 'Lawnmowers &amp; Trimmers';
+  if (estProduct.value.includes('Sharpening')) selectElement.value = 'Sharpening Services';
+
+  document.getElementById('inpMsg').value = `Hello Sawpower Zimbabwe,\n\nI would like to request an official quotation based on this generated specification brief:\n\n${specText}\n\nPlease check material availability and Msasa workshop timelines.`;
+  document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('inpMsg').focus();
+}
+
+// Map interactive spec directly to WhatsApp string
+function sendSpecWhatsApp() {
+  const specText = specBriefBox.textContent;
+  const rawString = `Hi Sawpower Zimbabwe,\n\nI want to schedule a custom cutting solution quote with this brief:\n\n${specText}`;
+  window.open(`https://wa.me/263779099733?text=${encodeURIComponent(rawString)}`, '_blank');
+}
+
+// Initial Run of Generator
+runSpecifications();
+
+// Clinical Form validation controller
+document.getElementById('quoteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('inpName');
+  const phone = document.getElementById('inpPhone');
+  const product = document.getElementById('inpProduct');
+  let isValid = true;
+
+  document.getElementById('field-name').classList.toggle('invalid', name.value.trim().length < 2);
+  document.getElementById('field-phone').classList.toggle('invalid', phone.value.trim().length < 7);
+  document.getElementById('field-product').classList.toggle('invalid', product.value === '');
+
+  if (name.value.trim().length < 2) isValid = false;
+  if (phone.value.trim().length < 7) isValid = false;
+  if (product.value === '') isValid = false;
+
+  if (!isValid) return;
+
+  this.querySelectorAll('.qf-row, .qf-field, .qf-submit').forEach(el => el.style.display = 'none');
+  document.getElementById('qfSuccess').classList.add('show');
+});
+</script>
+
+</body>
+</html>
